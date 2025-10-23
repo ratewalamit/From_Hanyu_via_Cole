@@ -1,0 +1,107 @@
+HOD_params:
+  ELG_params:
+    alpha: 0.59
+    alpha_c: 0
+    alpha_s: 1.56
+    ic: 1.0
+    kappa: 0.45
+    logM1: 20
+    logM1_EE: 13
+    logM_cut: 11.49
+    sigma: 0.45
+    p_max: 0.1
+    Q: 10000
+    exp_frac: 0.52
+    exp_scale: 9.07
+    nfw_rescale: 0.7
+    A_s: 0.38
+    gamma: 3.28
+    profile_code: 3
+  tracer_flags:
+    ELG: true
+    LRG: false
+    QSO: false
+  use_particles: false
+  use_profiles: true
+  want_AB: true
+  want_rsd: true
+  want_dv: false
+  dv_draw_L: /global/cfs/projectdirs/desi/users/jiaxiyu/repeated_observations/EDR_vs_Y3/LSS-scripts_repeats/ELG_z0.8-1.1_CDF.npz
+  write_to_disk: false
+chain_params:
+  chain_prefix: ELG_z0_base
+  output_dir: /pscratch/sd/h/hanyuz/desi-dr2-hod/ELG/z0/
+clustering_params:
+  bin_params:
+    logmax: 1.5
+    logmin: -1.5
+    nbins: 18
+  clustering_type: all
+  pi_bin_size: 40
+  pimax: 40
+data_params:
+  tracer_combos:
+    ELG_ELG:
+      path2cov: /global/cfs/cdirs/desi/users/hanyuz/projects/hod-variation/data/v1.1/cov_ELG_0.8_1.1_cut.dat
+      path2wp: /global/cfs/cdirs/desi/users/hanyuz/projects/hod-variation/data/v1.1/wp_ELG_0.8_1.1_cut.dat
+      path2xi02: /global/cfs/cdirs/desi/users/hanyuz/projects/hod-variation/data/v1.1/xi02_ELG_0.8_1.1_cut.dat
+  tracer_density_mean:
+    ELG: 0.000528198
+  tracer_density_std:
+    ELG: 5.2819800000000005e-05
+nthread: 64
+prepare_sim:
+  Nparallel_load: 18
+sim_params:
+  cleaned_halos: true
+  output_dir: /pscratch/sd/h/hanyuz/desi-dr2-hod/mocks/
+  sim_dir: /global/cfs/projectdirs/desi/cosmosim/Abacus/
+  sim_name: AbacusSummit_base_c000_ph000
+  subsample_dir: /pscratch/sd/h/hanyuz/AbacusSummit/subsample_desidr2_profile_withAB/
+  z_mock: 0.95
+  force_mt: true
+cma_options:
+  popsize: 100
+  maxiter: 200
+fit_params:
+  ELG:
+    logM_cut:
+    - 0
+    - 11.0
+    - 12.5
+    logM1:
+    - 1
+    - 13.0
+    - 20.0
+    sigma:
+    - 2
+    - 0.001
+    - 3.0
+    alpha:
+    - 3
+    - 0.0
+    - 2.0
+    kappa:
+    - 4
+    - 0.0
+    - 10.0
+    A_s:
+    - 5
+    - 0.0
+    - 1.0
+    alpha_s:
+    - 6
+    - 0.0
+    - 3.0
+    exp_frac:
+    - 7
+    - 0.0
+    - 1.0
+    exp_scale:
+    - 8
+    - 0.0
+    - 10.0
+    nfw_rescale:
+    - 9
+    - 0.0
+    - 2.0

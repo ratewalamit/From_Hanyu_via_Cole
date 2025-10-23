@@ -1,0 +1,87 @@
+HOD_params:
+  LRG_params:
+    alpha: 1.1
+    alpha_c: 0.23
+    alpha_s: 0.95
+    ic: 1.0
+    kappa: 0.65
+    logM1: 13.76
+    logM_cut: 12.65
+    sigma: 0.04
+    profile_code: 1
+  tracer_flags:
+    ELG: false
+    LRG: true
+    QSO: false
+  use_particles: false
+  use_profiles: true
+  want_AB: true
+  want_rsd: true
+  want_dv: false
+  dv_draw_L: /global/cfs/projectdirs/desi/users/jiaxiyu/repeated_observations/EDR_vs_Y3/LSS-scripts_repeats/LRG_z0.6-0.8_CDF.npz
+  write_to_disk: false
+chain_params:
+  chain_prefix: LRG_z1_base
+  output_dir: /pscratch/sd/h/hanyuz/desi-dr2-hod/LRG/z1/
+clustering_params:
+  bin_params:
+    logmax: 1.5
+    logmin: -1.5
+    nbins: 18
+  clustering_type: all
+  pi_bin_size: 40
+  pimax: 40
+data_params:
+  tracer_combos:
+    LRG_LRG:
+      path2cov: /global/cfs/cdirs/desi/users/hanyuz/projects/hod-variation/data/v1.1/cov_LRG_0.6_0.8_cut.dat
+      path2wp: /global/cfs/cdirs/desi/users/hanyuz/projects/hod-variation/data/v1.1/wp_LRG_0.6_0.8_cut.dat
+      path2xi02: /global/cfs/cdirs/desi/users/hanyuz/projects/hod-variation/data/v1.1/xi02_LRG_0.6_0.8_cut.dat
+  tracer_density_mean:
+    LRG: 0.0005285
+  tracer_density_std:
+    LRG: 5.285e-05
+nthread: 64
+prepare_sim:
+  Nparallel_load: 18
+sim_params:
+  cleaned_halos: true
+  output_dir: /pscratch/sd/h/hanyuz/desi-dr2-hod/mocks/
+  sim_dir: /global/cfs/projectdirs/desi/cosmosim/Abacus/
+  sim_name: AbacusSummit_base_c000_ph000
+  subsample_dir: /pscratch/sd/h/hanyuz/AbacusSummit/subsample_desidr2_profile_withAB/
+  z_mock: 0.725
+  force_mt: true
+cma_options:
+  popsize: 100
+  maxiter: 200
+fit_params:
+  LRG:
+    logM_cut:
+    - 0
+    - 11.0
+    - 14.0
+    logM1:
+    - 1
+    - 12.5
+    - 15.5
+    sigma:
+    - 2
+    - 0.001
+    - 2.0
+    alpha:
+    - 3
+    - 0.0
+    - 3.0
+    kappa:
+    - 4
+    - 0.0
+    - 5.0
+    alpha_c:
+    - 5
+    - 0.0
+    - 2.0
+    alpha_s:
+    - 6
+    - 0.0
+    - 2.0
